@@ -50,7 +50,11 @@ Note, {convoId} is a valid number (long) representing the Id of the Convo
 
         - ##### Body
 
-            `{"Subject":"Subject of the Convo"}`
+            ```json
+            {
+                "Subject":"Subject of the Convo"
+            }
+            ```
 
             The body of a patch request is an object with just one field. The "Subject" field contains the new value for the subject for the specific Convo. There is a maximum character limit of 140 characters on this field. The participant field is not update-able for the Convo object. For a given Convo, there may be already exist messages that exist between the participants. Changing a participant of a Convo would then grant them access to these messages which would be a breach of security.
 
