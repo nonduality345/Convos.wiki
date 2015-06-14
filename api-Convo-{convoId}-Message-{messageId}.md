@@ -33,7 +33,7 @@ Note, {convoId} is a valid natural number (long) representing the Id of the Conv
                 This header holds the custom result code of the operation.
 
         - ##### Body
-        The specific Message object that was requested is returned.
+        The specific Message object that was requested is returned along with the thread of replies that it follows.
 
         - ##### Status
         A 200 (OK) status code is sent for successful requests. Requests with bad client information will return a 4xx level error and if there are problems with the server, a 5xx level status code is sent. If the Message with an Id of {messageId} does not belong to the Convo with the Id of {convoId}, the request will result in a 404 (Not Found).
