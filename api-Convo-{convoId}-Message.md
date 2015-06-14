@@ -85,6 +85,10 @@
 
                 This header holds the custom result code of the operation.
 
+            - **X-URI-Reference**:
+
+                This header holds the URI to the newly created resource.
+
         - ##### Body
         _None_
 
