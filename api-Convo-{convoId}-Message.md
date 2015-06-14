@@ -47,7 +47,7 @@
                 This header holds the URI to the previous set of Convos in the current paging scheme of the request. If the user requested a list of convos with the _index_=_1_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, this header would a link to the next set of Convos where _index_=_0_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, but only if the value of the _index_ parameter is greater than or equal to 1. This header is excluded if the value of _index_ is 0.
 
         - ##### Body
-        A list of Convo objects are returned.
+        A list of Message objects are returned
 
         - ##### Status
         A 200 (OK) status code is sent for successful requests. Requests with bad client information will return a 4xx level error and if there are problems with the server, a 5xx level status code is sent.
