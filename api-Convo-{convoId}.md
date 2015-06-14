@@ -33,7 +33,6 @@ Note, {convoId} is a valid number (long) representing the Id of the Convo
                 This header holds the custom result code of the operation.
 
         - ##### Body
-        
         The specific Convo object that was requested is returned.
 
         - ##### Status
