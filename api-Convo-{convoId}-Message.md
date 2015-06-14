@@ -20,7 +20,7 @@
 
             - **X-Last-Modified**
 
-                This header holds the last Convo that was created before the date and time specified in the _before_ query string parameter. If there is no _before_ query string parameter, a default date and time of _9999-12-31T23:59:59_ is considered. This value is important for cache invalidation. If a new Convo is created sooner than the last Convo before the date and time specified in the _before_ query string parameter, but still occurs before the _before_ date and time, the contents of the response would change. Therefore, the cache should be invalidated.
+                This header holds the last Message that was created before the date and time specified in the _before_ query string parameter. If there is no _before_ query string parameter, a default date and time of _9999-12-31T23:59:59_ is considered. This value is important for cache invalidation. If a new Message is created sooner than the last Message that was created before the date and time specified in the _before_ query string parameter, but still occurs before the _before_ date and time, the contents of the response would change. Therefore, the cache should be invalidated.
 
             - **X-Message**
 
