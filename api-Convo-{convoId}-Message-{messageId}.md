@@ -50,7 +50,12 @@ Note, {convoId} is a valid natural number (long) representing the Id of the Conv
 
         - ##### Body
 
-            `{"Body":"Body of the message", "IsRead":true}`
+            ```json
+            {
+                "Body":"Body of the message", 
+                "IsRead":true
+            }
+            ```
 
             The body of a patch request is an object with two fields. The "Body" field contains the new value for the body for the specific Message. There is a maximum character limit of 64,000 characters on this field. The "IsRead" field contains a boolean value to indicate whether or not the Message was read. At least one of the fields is required for the request to succeed. If a field is not supplied, it will not be updated. The "Parent" field is explicitly disallowed from being updated to avoid cycles among Messages.
 
