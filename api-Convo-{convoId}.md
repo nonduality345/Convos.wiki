@@ -1,6 +1,6 @@
 ## /api/Convo/{convoId}
 
-Note, {convoId} is a valid number representing the Id of the Convo
+Note, {convoId} is a valid number (long) representing the Id of the Convo
 
 - ### GET
 
