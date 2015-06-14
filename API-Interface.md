@@ -66,7 +66,21 @@
 
 - **POST** - 
 
-    When performing a POST operation on this endpoint, a new Convo will be created in the system
+    When performing a POST operation on this endpoint, a new Convo will be created in the system.
+
+    - ##### Request 
+
+        - ###### Headers
+
+            - **X-Authorization**: {userId} _Required_
+
+        - ###### Body
+
+            `{"Participant":9999,"Subject":"Subject of the Convo"}`
+
+            The body of a post request is an object with two fields. The "Participant" field is the user Id of the person who is also participating in this Convo (since each Convo is a conversation between two people). The "Subject" field contains the subject of the Convo. There is a maximum character limit of 140 characters on this field.
+
+
 /api/Convo/{convoId}
 
 /api/Convo/{convoId}/Message
