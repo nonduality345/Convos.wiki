@@ -46,5 +46,5 @@ Id | long | The Id of the message
 IsRead | bool | A boolean flag indicating whether or not this message was read
 Parent | long? | The Id of the message that this message is in reply to | This field may be null if this is the first message of the Convo, for example
 Recipient | long | The id of the recipient
-Thread | List\<MessageResponse\> | A list of messages that represents replies to this message
+Thread | List\<Message\> | A list of messages that represents replies to this message | This field is only present when requesting a specific Message. Calls to multiple messages will not display the field.
 Sender | long | The id of the sender
