@@ -58,7 +58,7 @@
 
     - #### Request 
 
-        - ##### Headers
+        - ##### Custom Headers
 
             - **X-Authorization**: {userId} _Required_
 
