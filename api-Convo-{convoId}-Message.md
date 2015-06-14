@@ -28,7 +28,7 @@
 
             - **X-Response-Count**
 
-                This header will hold the number of Convos that were returned in the current request.
+                This header will hold the number of Messages that were returned in the current request.
 
             - **X-Result-Code**:
 
@@ -36,15 +36,15 @@
 
             - **X-Total-Count**
 
-                This header will hold the total number of Convos in the user's inbox (subject to the _before_ query string parameter constraint).
+                This header will hold the total number of Messages in the specified Convo (subject to the _before_ query string parameter constraint).
 
             - **X-URI-Next-Page**
 
-                This header holds the URI to the next set of Convos in the current paging scheme of the request. If the user requested a list of convos with the _index_=_0_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, this header would a link to the next set of Convos where _index_=_1_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, but only if there exists Convos in the next set. This header is excluded if there are no more Convos following the current set.
+                This header holds the URI to the next set of Messages in the current paging scheme of the request. If the user requested a list of Messages with the _index_=_0_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, this header would a link to the next set of Messages where _index_=_1_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, but only if there exists Messages in the next set. This header is excluded if there are no more Messages following the current set.
 
             - **X-URI-Previous-Page** 
 
-                This header holds the URI to the previous set of Convos in the current paging scheme of the request. If the user requested a list of convos with the _index_=_1_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, this header would a link to the next set of Convos where _index_=_0_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, but only if the value of the _index_ parameter is greater than or equal to 1. This header is excluded if the value of _index_ is 0.
+                This header holds the URI to the previous set of Messages in the current paging scheme of the request. If the user requested a list of Messages with the _index_=_1_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, this header would a link to the next set of Messages where _index_=_0_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, but only if the value of the _index_ parameter is greater than or equal to 1. This header is excluded if the value of _index_ is 0.
 
         - ##### Body
         A list of Message objects are returned, ordered by the date that they were created in descending order.
@@ -54,7 +54,7 @@
 
 - ### POST 
 
-    When performing a POST operation on this endpoint, a new Convo will be created in the system.
+    When performing a POST operation on this endpoint, a new Message will be created in the system for the specified Convo.
 
     - #### Request 
 
@@ -64,9 +64,9 @@
 
         - ##### Body
 
-            `{"Participant":9999, "Subject":"Subject of the Convo"}`
+            `{"Body":"This is the body of the message", "Recipient":9999}`
 
-            The body of a post request is an object with two fields. The "Participant" field is the user Id of the person who is also participating in this Convo (since each Convo is a conversation between two people). The "Subject" field contains the subject of the Convo. There is a maximum character limit of 140 characters on this field.
+            The body of a post request is an object with two fields. The "Recipient" field is the user Id of the person who is receiving the Message. The "Body" field contains the body of the Message. There is a maximum character limit of 64,000 characters on this field.
 
     - #### Response
 
