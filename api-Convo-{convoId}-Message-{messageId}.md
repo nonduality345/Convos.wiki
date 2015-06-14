@@ -76,7 +76,7 @@ Note, {convoId} is a valid natural number (long) representing the Id of the Conv
 
     - #### Request 
 
-        - ##### Headers
+        - ##### Custom Headers
 
             - **X-Authorization**: {userId} _Required_
 
@@ -108,3 +108,46 @@ Note, {convoId} is a valid natural number (long) representing the Id of the Conv
 
         - ##### Status
         A 200 (OK) status code is sent for successful requests. Requests with bad client information will return a 4xx level error and if there are problems with the server, a 5xx level status code is sent. If the Message with an Id of {messageId} does not belong to the Convo with the Id of {convoId}, the request will result in a 404 (Not Found).
+
+- ### POST 
+
+    When performing a POST operation on this endpoint, a new Message will be created in the system as a reply to the specified Message.
+
+    - #### Request 
+
+        - ##### Custom Headers
+
+            - **X-Authorization**: {userId} _Required_
+
+        - ##### Body
+
+            ```json
+            {
+                "Body":"This is the body of the message", 
+                "Recipient":9999
+            }
+            ```
+
+            The body of a post request is an object with two fields. The "Recipient" field is the user Id of the person who is receiving the Message. The user must be a participant within the Convo. The "Body" field contains the body of the Message. There is a maximum character limit of 64,000 characters on this field. The parent of the newly created message will be the {messageId} specified in the endpoint.
+
+    - #### Response
+
+        - ##### Custom Headers
+
+            - **X-Message**
+
+                In the case of 4xx responses from the API where the custom result code is > 0, this header will hold a message describing the client based error that occurred.
+
+            - **X-Result-Code**:
+
+                This header holds the custom result code of the operation.
+
+            - **X-URI-Reference**:
+
+                This header holds the URI to the newly created resource.
+
+        - ##### Body
+        _None_
+
+        - ##### Status
+        A 201 (Created) status code is sent for successful requests. Requests with bad client information will return a 4xx level error and if there are problems with the server, a 5xx level status code is sent.
