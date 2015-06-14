@@ -64,7 +64,12 @@
 
         - ##### Body
 
-            `{"Participant":9999, "Subject":"Subject of the Convo"}`
+            ```json
+            {
+                "Participant":9999, 
+                "Subject":"Subject of the Convo"
+            }
+            ```
 
             The body of a post request is an object with two fields. The "Participant" field is the user Id of the person who is also participating in this Convo (since each Convo is a conversation between two people). The "Subject" field contains the subject of the Convo. There is a maximum character limit of 140 characters on this field.
 
