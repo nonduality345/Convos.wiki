@@ -26,7 +26,7 @@ Note, {convoId} is a valid number (long) representing the Id of the Convo
 
             - **X-Message**
 
-                In the case of 4xx responses from the API and the custom result code is > 0, this header will hold a message describing the client based error that occurred.
+                In the case of 4xx responses from the API where the custom result code is > 0, this header will hold a message describing the client based error that occurred.
 
             - **X-Result-Code**:
 
@@ -60,7 +60,7 @@ Note, {convoId} is a valid number (long) representing the Id of the Convo
 
             - **X-Message**
 
-                In the case of 4xx responses from the API and the custom result code is > 0, this header will hold a message describing the client based error that occurred.
+                In the case of 4xx responses from the API where the custom result code is > 0, this header will hold a message describing the client based error that occurred.
 
             - **X-Result-Code**:
 
