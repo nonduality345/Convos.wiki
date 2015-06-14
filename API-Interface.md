@@ -1,34 +1,22 @@
-# API Interface
+## /api/Convo
 
-## Required Headers
-- All calls to the API require the X-Authorization header. This header, for the purposes of this small example, requires only that the user_id value of the user making the call. In a real world application, this header would contain an authorization token that the Convo resource server would use to identify the resource owner (user). For simplicity, I am storing the user's id in this header:
-
-    **X-Authorization**: 9999
-
-## Endpoints
-### /api/Convo
-
-- #### GET
+- ### GET
 
     When performing the GET method on this endpoint, the application returns a list of all Convos where the user is either the creator or the participant. By default, the endpoint, as is, will return the first page of 10 Convos for the user. Paging is facilitated using the paging methodology described [here](https://github.com/nonduality345/Convos/wiki/Paging-Methodology).
 
-    - ##### Request 
+    - #### Request 
 
-        - ###### Headers
+        - ##### Custom Headers
 
             - **X-Authorization**: {userId} _Required_
 
-        - ###### Body
+        - ##### Body
 
-            - _None_
+            _None_
 
-    - ##### Response
+    - #### Response
 
-        - ###### Headers
-
-            - **Cache-Control**
-
-                This header holds the directives for cache control for gateway, shared and browser proxies.
+        - ##### Custom Headers
 
             - **X-Last-Modified**
 
@@ -44,7 +32,7 @@
 
             - **X-Result-Code**:
 
-                This header holds the custom result code of the operation. The code is unique to the domain of the application and is described here.
+                This header holds the custom result code of the operation.
 
             - **X-Total-Count**
 
@@ -58,31 +46,42 @@
 
                 This header holds the URI to the previous set of Convos in the current paging scheme of the request. If the user requested a list of convos with the _index_=_1_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, this header would a link to the next set of Convos where _index_=_0_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, but only if the value of the _index_ parameter is greater than or equal to 1. This header is excluded if the value of _index_ is 0.
 
-        - ###### Body
+        - ##### Body
         A list of Convo objects are returned.
 
-        - ###### Status
+        - ##### Status
         A 200 (OK) status code is sent for successful requests. Requests with bad client information will return a 4xx level error and if there are problems with the server, a 5xx level status code is sent.
 
-- **POST** - 
+- ### POST 
 
     When performing a POST operation on this endpoint, a new Convo will be created in the system.
 
-    - ##### Request 
+    - #### Request 
 
-        - ###### Headers
+        - ##### Headers
 
             - **X-Authorization**: {userId} _Required_
 
-        - ###### Body
+        - ##### Body
 
-            `{"Participant":9999,"Subject":"Subject of the Convo"}`
+            `{"Participant":9999, "Subject":"Subject of the Convo"}`
 
             The body of a post request is an object with two fields. The "Participant" field is the user Id of the person who is also participating in this Convo (since each Convo is a conversation between two people). The "Subject" field contains the subject of the Convo. There is a maximum character limit of 140 characters on this field.
 
+    - #### Response
 
-/api/Convo/{convoId}
+        - ##### Custom Headers
 
-/api/Convo/{convoId}/Message
+            - **X-Message**
 
-/api/Convo/{convoId}/Message/{messageId}
+                In the case of 4xx responses from the API, this header will hold a message describing the client based error that occurred.
+
+            - **X-Result-Code**:
+
+                This header holds the custom result code of the operation.
+
+        - ##### Body
+        _None_
+
+        - ##### Status
+        A 201 (Created) status code is sent for successful requests. Requests with bad client information will return a 4xx level error and if there are problems with the server, a 5xx level status code is sent.
