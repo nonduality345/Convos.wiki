@@ -1,0 +1,73 @@
+## /api/Convo/{convoId}/Message/{messageId}
+
+Note, {convoId} is a valid natural number (long) representing the Id of the Convo and {messageId} is a valid natural number (long) representing the Id of the Message. 
+
+- ### GET
+
+    When performing the GET method on this endpoint, the application returns the specific Message object with the supplied message Id.
+
+    - #### Request 
+
+        - ##### Custom Headers
+
+            - **X-Authorization**: {userId} _Required_
+
+        - ##### Body
+
+            _None_
+
+    - #### Response
+
+        - ##### Custom Headers
+
+            - **X-Last-Modified**
+
+                This header holds the date and time at which the Message was last modified.
+
+            - **X-Message**
+
+                In the case of 4xx responses from the API where the custom result code is > 0, this header will hold a message describing the client based error that occurred.
+
+            - **X-Result-Code**:
+
+                This header holds the custom result code of the operation.
+
+        - ##### Body
+        The specific Message object that was requested is returned.
+
+        - ##### Status
+        A 200 (OK) status code is sent for successful requests. Requests with bad client information will return a 4xx level error and if there are problems with the server, a 5xx level status code is sent. If the Message with an Id of {messageId} does not belong to the Convo with the Id of {convoId}, the request will result in a 404 (Not Found).
+
+- ### PATCH 
+
+    When performing a PATCH operation on this endpoint, the specific Message object will be partially updated with the supplied information.
+
+    - #### Request 
+
+        - ##### Headers
+
+            - **X-Authorization**: {userId} _Required_
+
+        - ##### Body
+
+            `{"Body":"Body of the message", "IsRead":true}`
+
+            The body of a patch request is an object with two fields. The "Body" field contains the new value for the body for the specific Message. There is a maximum character limit of 64,000 characters on this field. The "IsRead" field contains a boolean value to indicate whether or not the Message was read. At least one of the fields is required for the request to succeed. If a field is not supplied, it will not be updated. The "Parent" field is explicitly disallowed from being updated to avoid cycles among Messages.
+
+    - #### Response
+
+        - ##### Custom Headers
+
+            - **X-Message**
+
+                In the case of 4xx responses from the API where the custom result code is > 0, this header will hold a message describing the client based error that occurred.
+
+            - **X-Result-Code**:
+
+                This header holds the custom result code of the operation.
+
+        - ##### Body
+        _None_
+
+        - ##### Status
+        A 200 (OK) status code is sent for successful requests. Requests with bad client information will return a 4xx level error and if there are problems with the server, a 5xx level status code is sent. If the Message with an Id of {messageId} does not belong to the Convo with the Id of {convoId}, the request will result in a 404 (Not Found).
