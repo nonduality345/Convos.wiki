@@ -76,7 +76,7 @@ Note, {convoId} is a valid number (long) representing the Id of the Convo
 
     - #### Request 
 
-        - ##### Headers
+        - ##### Custom Headers
 
             - **X-Authorization**: {userId} _Required_
 
