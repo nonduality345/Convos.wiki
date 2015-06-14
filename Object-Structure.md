@@ -33,3 +33,18 @@ Sample Object:
 ```
 
 ## Message Object
+
+Message objects hold all of the relevant information for a specific Message within a Convo.
+
+Field Name | Field Type | Description | Notes 
+-----------|------------|-------------|--------
+Body | string | The body of the message
+ConvoId | long | The Convo to which this message belongs
+DateCreated | DateTime | The date this message was created
+DateUpdated | DateTime | The date this message was updated
+Id | long | The Id of the message 
+IsRead | bool | A boolean flag indicating whether or not this message was read
+Parent | long? | The Id of the message that this message is in reply to | This field may be null if this is the first message of the Convo, for example
+Recipient | long | The id of the recipient
+Thread | List\<MessageResponse\> | A list of messages that represents replies to this message
+Sender | long | The id of the sender
