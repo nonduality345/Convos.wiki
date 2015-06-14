@@ -32,7 +32,7 @@
 
             - **X-Result-Code**:
 
-                This header holds the custom result code of the operation.
+                This header holds the custom result code of the operation. A successful response will return 0 (OK) to the client. Details of results codes can be found [here](https://github.com/nonduality345/Convos/wiki/Result-Codes).
 
             - **X-Total-Count**
 
@@ -83,7 +83,7 @@
 
             - **X-Result-Code**:
 
-                This header holds the custom result code of the operation.
+                This header holds the custom result code of the operation. A successful response will return 5 (CREATED) to the client. Details of results codes can be found [here](https://github.com/nonduality345/Convos/wiki/Result-Codes).
 
             - **X-URI-Reference**:
 
