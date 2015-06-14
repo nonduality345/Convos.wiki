@@ -24,7 +24,7 @@
 
             - **X-Message**
 
-                In the case of 4xx responses from the API, this header will hold a message describing the client based error that occurred.
+                In the case of 4xx responses from the API and the custom result code is > 0, this header will hold a message describing the client based error that occurred.
 
             - **X-Response-Count**
 
@@ -74,7 +74,7 @@
 
             - **X-Message**
 
-                In the case of 4xx responses from the API, this header will hold a message describing the client based error that occurred.
+                In the case of 4xx responses from the API and the custom result code is > 0, this header will hold a message describing the client based error that occurred.
 
             - **X-Result-Code**:
 
