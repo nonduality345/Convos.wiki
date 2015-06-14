@@ -46,5 +46,49 @@ Id | long | The Id of the message
 IsRead | bool | A boolean flag indicating whether or not this message was read
 Parent | long? | The Id of the message that this message is in reply to | This field may be null if this is the first message of the Convo, for example
 Recipient | long | The id of the recipient
-Thread | List\<Message\> | A list of messages that represents replies to this message | This field is only present when requesting a specific Message. Calls to multiple messages will not display the field.
+Thread | List\<Message\> | A list of messages that represents replies to this message | This field is only present when requesting a specific Message. Calls to multiple messages will not display the field. This is meant to help clients display the hierarchy of Messages (when replying to a Message, for example)
 Sender | long | The id of the sender
+
+Sample Object:
+
+```json
+{
+    "Body":"Sample Body",
+    "ConvoId":2,
+    "DateCreated":"2015-06-13T02:13:43.983",
+    "DateUpdated":"2015-06-13T02:57:27.17",
+    "Id":14,
+    "IsRead":true,
+    "Parent":13,
+    "Recipient":2,
+    "Thread":
+        [
+            {
+                "Body":"Sample Body",
+                "ConvoId":2,
+                "DateCreated":"2015-06-13T01:56:07.973",
+                "DateUpdated":"2015-06-13T01:56:07.973",
+                "Id":13,
+                "IsRead":true,
+                "Parent":12,
+                "Recipient":2,
+                "Thread":
+                    [
+                        {
+                            "Body":"Sample Body",
+                            "ConvoId":2,
+                            "DateCreated":"2015-06-13T01:50:57.48",
+                            "DateUpdated":"2015-06-13T01:50:57.48",
+                            "Id":12,
+                            "IsRead":true,
+                            "Parent":11,
+                            "Recipient":2,
+                            "Sender":1
+                        }
+                    ],
+                "Sender":1
+            }
+        ],
+    "Sender":1
+}
+```
