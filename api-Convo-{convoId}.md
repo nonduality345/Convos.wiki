@@ -2,6 +2,38 @@
 
 Note, {convoId} is a valid number (long) representing the Id of the Convo
 
+- ### DELETE
+
+    When performing the DELETE method on this endpoint, the application deletes the specific Convo from the system. If a Convo is deleted, its messages are no longer accessible through the API.
+
+    - #### Request 
+
+        - ##### Custom Headers
+
+            - **X-Authorization**: {userId} _Required_
+
+        - ##### Body
+
+            _None_
+
+    - #### Response
+
+        - ##### Custom Headers
+
+            - **X-Message**
+
+                In the case of 4xx responses from the API where the custom result code is > 0, this header will hold a message describing the client based error that occurred.
+
+            - **X-Result-Code**:
+
+                This header holds the custom result code of the operation. A result code of 6 (DELETED) will be returned for successful responses.
+
+        - ##### Body
+        _None_
+
+        - ##### Status
+        A 204 (No Content) status code is sent for successful requests. Requests with bad client information will return a 4xx level error and if there are problems with the server, a 5xx level status code is sent.
+
 - ### GET
 
     When performing the GET method on this endpoint, the application returns the specific Convo object with the supplied convoId.
@@ -30,7 +62,7 @@ Note, {convoId} is a valid number (long) representing the Id of the Convo
 
             - **X-Result-Code**:
 
-                This header holds the custom result code of the operation.
+                This header holds the custom result code of the operation. For successful requests, a result code of 0 (OK) will be returned.
 
         - ##### Body
         The specific Convo object that was requested is returned.
@@ -68,7 +100,7 @@ Note, {convoId} is a valid number (long) representing the Id of the Convo
 
             - **X-Result-Code**:
 
-                This header holds the custom result code of the operation.
+                This header holds the custom result code of the operation. For successful requests a result code of 5 (CREATED) will be returned.
 
         - ##### Body
         _None_
