@@ -26,7 +26,7 @@ Note, {convoId} is a valid natural number (long) representing the Id of the Conv
 
             - **X-Result-Code**:
 
-                This header holds the custom result code of the operation. A result code of 6 (DELETED) will be returned for successful responses.
+                This header holds the custom result code of the operation. A successful response will return 6 (DELETED) to the client. Details of results codes can be found [here](https://github.com/nonduality345/Convos/wiki/Result-Codes).
 
         - ##### Body
         _None_
@@ -62,7 +62,7 @@ Note, {convoId} is a valid natural number (long) representing the Id of the Conv
 
             - **X-Result-Code**:
 
-                This header holds the custom result code of the operation.
+                This header holds the custom result code of the operation. A successful response will return 0 (OK) to the client. Details of results codes can be found [here](https://github.com/nonduality345/Convos/wiki/Result-Codes).
 
         - ##### Body
         The specific Message object that was requested is returned along with the thread of replies that it follows.
@@ -101,7 +101,7 @@ Note, {convoId} is a valid natural number (long) representing the Id of the Conv
 
             - **X-Result-Code**:
 
-                This header holds the custom result code of the operation.
+                This header holds the custom result code of the operation. A successful response will return 0 (OK) to the client. Details of results codes can be found [here](https://github.com/nonduality345/Convos/wiki/Result-Codes).
 
         - ##### Body
         _None_
@@ -140,7 +140,7 @@ Note, {convoId} is a valid natural number (long) representing the Id of the Conv
 
             - **X-Result-Code**:
 
-                This header holds the custom result code of the operation.
+                This header holds the custom result code of the operation. A successful response will return 5 (CREATED) to the client. Details of results codes can be found [here](https://github.com/nonduality345/Convos/wiki/Result-Codes).
 
             - **X-URI-Reference**:
 
