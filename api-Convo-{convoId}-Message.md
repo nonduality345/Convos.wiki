@@ -64,7 +64,12 @@
 
         - ##### Body
 
-            `{"Body":"This is the body of the message", "Recipient":9999}`
+            ```json
+            {
+                "Body":"This is the body of the message", 
+                "Recipient":9999
+            }
+            ```
 
             The body of a post request is an object with two fields. The "Recipient" field is the user Id of the person who is receiving the Message. The "Body" field contains the body of the Message. There is a maximum character limit of 64,000 characters on this field.
 
