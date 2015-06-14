@@ -2,6 +2,38 @@
 
 Note, {convoId} is a valid natural number (long) representing the Id of the Convo and {messageId} is a valid natural number (long) representing the Id of the Message. 
 
+- ### DELETE
+
+    When performing the DELETE method on this endpoint, the application deletes the specific Message from the system. 
+
+    - #### Request 
+
+        - ##### Custom Headers
+
+            - **X-Authorization**: {userId} _Required_
+
+        - ##### Body
+
+            _None_
+
+    - #### Response
+
+        - ##### Custom Headers
+
+            - **X-Message**
+
+                In the case of 4xx responses from the API where the custom result code is > 0, this header will hold a message describing the client based error that occurred.
+
+            - **X-Result-Code**:
+
+                This header holds the custom result code of the operation. A result code of 6 (DELETED) will be returned for successful responses.
+
+        - ##### Body
+        _None_
+
+        - ##### Status
+        A 204 (No Content) status code is sent for successful requests. Requests with bad client information will return a 4xx level error and if there are problems with the server, a 5xx level status code is sent.
+
 - ### GET
 
     When performing the GET method on this endpoint, the application returns the specific Message object with the supplied message Id.
