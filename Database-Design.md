@@ -72,8 +72,12 @@ The [Recipient] column holds the user id of the user who will receive the messag
 
 The [Sender] column holds the user id of the user who sent the message. This column references the User table with a foreign key constraint.
 
+## User
+
 Column Name | Type | Identity? | Nullable? | Default Value
 ------------|------|-----------|-----------|--------------
 [user_id] | BIGINT | NO | NO | 
 [FirstName] | NVARCHAR(100) | NO | NO | 
 [LastName] | NVARCHAR(100) | NO | NO | 
+
+This table is primarily for referential integrity purposes. There is no updates, inserts or deletes performed on this table from the application.
