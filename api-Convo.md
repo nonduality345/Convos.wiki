@@ -43,7 +43,7 @@
                 This header holds the URI to the next set of Convos in the current paging scheme of the request. If the user requested a list of convos with the _index_=_0_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, this header would have the URI to the next set of Convos where _index_=_1_, _count_=_5_ and _before_=_9999-12-31T23:59:59_, but only if there exists Convos in the next set. This header is excluded if there are no more Convos following the current set.
 
         - ##### Body
-        A list of Convo objects are returned, ordered by the date that they were created in descending order.
+        A list of Convo objects are returned, ordered by the date of the last message descending, followed by the date it was created descending.
 
         - ##### Status
         A 200 (OK) status code is sent for successful requests. Requests with bad client information will return a 4xx level error and if there are problems with the server, a 5xx level status code is sent.
