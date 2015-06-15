@@ -20,3 +20,8 @@ Please use the link labeled as
 
 > api Convo {convoId} Message
 
+Just a note on assumptions:
+
+- Every Convo only occurs between two users and only two users. For possible expansion, this could be opened up to have conversations among multiple users. Please see the section on possible improvements.
+
+- Deleting a Convo deletes the Convo for both users in the conversation. Please see the section on possible improvements for more information on how I would change this.
