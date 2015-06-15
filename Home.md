@@ -25,3 +25,5 @@ Just a note on assumptions:
 - Every Convo only occurs between two users and only two users. For possible expansion, this could be opened up to have conversations among multiple users. Please see the section on possible improvements.
 
 - Deleting a Convo deletes the Convo for both users in the conversation. Please see the section on possible improvements for more information on how I would change this.
+
+- For authorization, in the future, an authorization framework like OAuth would be utilize to identify the calling client. For the purposes of this small example I am only passing in the user Id as a field in the header, but in a real world application, I would use an OAuth service to obtain an access token for the resources the user has access to.
