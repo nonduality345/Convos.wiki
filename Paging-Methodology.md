@@ -8,4 +8,4 @@ _index_ | Integer >= 0 | The index of the page to retrieve. Pages are zero based
 _count_ | Integer >= 1 | The number of objects per page
 _before_ | DateTime | The upper bound on the date created of the objects to retrieve. This value should be in ISO 8601 format
 
-The _before_ parameter generally should reflect the minimum value for the date created of the set of objects 
+The _before_ parameter generally should reflect the minimum value for the date created of the current set of objects. This is to ensure that when you page to the next set of objects, the paging scheme is respected and objects are returned in their proper order. Failure to do so may result in the same object appearing in multiple pages. Each request which requires paging returns a custom header named X-URI-Next-Page which holds the URI to the next set of results for the client to use.
