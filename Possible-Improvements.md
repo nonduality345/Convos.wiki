@@ -5,3 +5,5 @@ While working on this code I realized I could featurize this indefinitely. Below
 - Currently, when requesting a specific message, the application will retrieve the info for that message and all of its parent messages. This was a feature to allow client applications to display the thread of messages. While this could prove to be handy, it could face some pitfalls, specifically when the number of messages in the hierarchy are significantly large. To rectify this, I would limit the number of messages that are returned in the thread.
 
 - Currently, Convos are between two users only, but it may be nice to be able to include multiple people into the conversation. In this case, I would break out the "Participants" of a Convo into its own table, referring back to the Convo table and the User table with foreign key constraints. This would add some more complexity to the deletion methodology described above.
+
+- Currently, there is no authorization logic involved in identifying the user. Ideally, there would be some sort of OAuth service that this application could leverage to obtain an access token to identify the user.
